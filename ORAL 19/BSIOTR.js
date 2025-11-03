@@ -1,19 +1,3 @@
-// MongoDB Practical 19
-// Database: BSIOTR
-
-// WINDOWS 10 PRO COMMANDS
-// ---------------------------
-    mongod
-// (Open new CMD window)
-    mongosh
-
-// UBUNTU COMMANDS
-// ---------------------------
-    sudo systemctl start mongodb
-    sudo systemctl status mongodb
-    mongo
-
-// Script to create Database and perform operations
 
 // Switch to or create database
 use BSIOTR;

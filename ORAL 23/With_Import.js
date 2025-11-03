@@ -1,26 +1,10 @@
-// MongoDB Practical 23
-// Database: BSIOTR
-
-// WINDOWS 10 PRO COMMANDS
-// ---------------------------
-
-// Start MongoDB Server
-// 'net start MongoDB' starts the MongoDB service (if installed as Windows service)
-// 'mongod' runs the MongoDB server daemon manually
-// 'mongosh' opens the MongoDB shell interface
-net start MongoDB
-mongod
-mongosh
-
-// UBUNTU COMMANDS
-// ---------------------------
 
 // Start MongoDB Service and Verify Status
-// 'sudo systemctl start mongodb' starts the MongoDB service
-// 'sudo systemctl status mongodb' shows whether MongoDB is active and running
+// 'sudo systemctl start mongod' starts the MongoDB service
+// 'sudo systemctl status mongod' shows whether MongoDB is active and running
 // 'mongo' connects to the MongoDB shell
-sudo systemctl start mongodb
-sudo systemctl status mongodb
+sudo systemctl start mongod
+sudo systemctl status mongod
 mongo
 
 
@@ -30,12 +14,10 @@ mongo
 // 'wget' command downloads the JSON dataset directly from MongoDB’s sample data source
 wget https://media.mongodb.org/zips.json -O zip.json
 
-// WINDOWS: Download the same file manually and save as C:\MongoPracs\zip.json
 
 // 'mongoimport' imports external JSON data into a MongoDB collection.
 // --db specifies the database name, --collection specifies the collection name,
 // and --file provides the file path.
-mongoimport --db BSIOTR --collection zip --file "C:\MongoPracs\zip.json"
 
 // Ubuntu example
 mongoimport --db BSIOTR --collection zip --file zip.json
