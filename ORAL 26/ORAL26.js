@@ -1,4 +1,46 @@
-// Do import steps same as the ORAL 23
+// MongoDB Practical 26
+// Database: BSIOTR
+
+// WINDOWS 10 PRO COMMANDS
+// ---------------------------
+
+// Start MongoDB Server
+// 'net start MongoDB' starts the MongoDB service on Windows
+// 'mongo' or 'mongosh' opens the MongoDB interactive shell
+net start MongoDB
+mongo
+mongosh
+
+// UBUNTU COMMANDS
+// ---------------------------
+
+// Start MongoDB Service
+// 'sudo systemctl start mongodb' starts the MongoDB service
+// 'sudo systemctl status mongodb' verifies if MongoDB is active
+// 'mongo' launches the MongoDB shell
+sudo systemctl start mongodb
+sudo systemctl status mongodb
+mongo
+
+// DOWNLOAD AND IMPORT DATASET (zips.json)
+// ---------------------------
+
+// 'wget' downloads the JSON dataset file from MongoDB’s sample dataset repository
+wget https://media.mongodb.org/zips.json -O zip.json
+
+// WINDOWS: Download manually and save at C:\MongoPracs\zip.json
+
+// 'mongoimport' imports external JSON data into a MongoDB database.
+// --db specifies the database name, --collection specifies the target collection,
+// and --file provides the path of the dataset file.
+mongoimport --db BSIOTR --collection zip --file "C:\MongoPracs\zip.json"
+
+// Ubuntu example
+mongoimport --db BSIOTR --collection zip --file zip.json
+// or
+mongoimport --db BSIOTR --collection zips --file zip.json
+
+
 // DATABASE SETUP AND VERIFICATION
 
 // 'use' switches to the database named BSIOTR

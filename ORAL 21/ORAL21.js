@@ -1,3 +1,30 @@
+// MongoDB Practical 21
+// Database: BSIOTR
+
+// WINDOWS 10 PRO COMMANDS
+// ---------------------------
+mongod
+// (Open new CMD window)
+mongosh
+
+//  UBUNTU COMMANDS
+// ---------------------------
+sudo systemctl start mongodb
+sudo systemctl status mongodb
+mongo
+
+// find() → to view data
+// insertMany() / save() → to insert data
+// updateOne() / updateMany() → to modify data
+// deleteMany() → to remove data
+// aggregate() → to perform calculations like avg, min, max, sum
+// pretty() → for clean output display
+// sort() + limit() → to control output order and count
+// $match → used inside aggregate() to filter specific documents (like WHERE condition)
+// $group → used inside aggregate() to group documents and perform calculations
+// $avg / $min / $max / $sum → used inside $group to calculate average, min, max, sum
+
+//  DATABASE & COLLECTION SETUP
 
 // 1. Switch to or create database
 use BSIOTR;

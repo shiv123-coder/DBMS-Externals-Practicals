@@ -1,3 +1,25 @@
+// MongoDB Practical 25
+// Database: BSIOTR
+
+// WINDOWS 10 PRO COMMANDS
+mongod
+// (Open new CMD window)
+mongosh
+
+// 🐧 UBUNTU COMMANDS
+sudo systemctl start mongodb
+sudo systemctl status mongodb
+mongo
+
+
+// find() → to view data
+// insertMany() / insertOne() → to insert data
+// mapReduce() → performs map and reduce operations on documents
+// emit() → used inside map function to emit key-value pairs
+// Array.sum() → sums numeric values in reduce phase
+// $group → groups documents (used in aggregation alternative)
+// $unwind → separates array elements for grouping
+// pretty() → displays results neatly
 
 
 // DATABASE & COLLECTION SETUP

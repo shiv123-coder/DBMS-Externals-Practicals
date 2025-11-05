@@ -1,3 +1,24 @@
+// MongoDB Practical 20
+// Database: BSIOTR
+
+//  WINDOWS 10 PRO COMMANDS
+// ---------------------------
+    mongod
+// (Open new CMD window)
+    mongosh
+
+//  UBUNTU COMMANDS
+// ---------------------------
+    sudo systemctl start mongodb
+    sudo systemctl status mongodb
+    mongo
+
+// find() → to view data
+// insertMany() / save() → to insert data
+// updateOne() / updateMany() → to modify data
+// deleteMany() → to remove data
+// pretty() → for clean output display
+// sort() + limit() → to control output order and count
 
 // 1 Switch to or create database
 use BSIOTR;

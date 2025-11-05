@@ -1,3 +1,27 @@
+// MongoDB Practical 27
+// Database: library
+
+// WINDOWS 10 PRO COMMANDS
+mongod
+// (Open new CMD window)
+mongosh
+
+// UBUNTU COMMANDS
+sudo systemctl start mongodb
+sudo systemctl status mongodb
+mongo
+
+
+// find() → to view data
+// insertMany() / insertOne() → to insert data
+// mapReduce() → performs map and reduce operations on documents
+// emit() → emits key-value pairs (used inside map function)
+// Array.sum() → sums numeric values in reduce phase
+// $group → groups documents (used in aggregation alternative)
+// pretty() → displays results neatly
+
+
+// DATABASE & COLLECTION SETUP
 
 // 1. Switch to or create database
 use library;

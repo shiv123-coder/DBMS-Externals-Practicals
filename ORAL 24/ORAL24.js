@@ -1,3 +1,41 @@
+// MongoDB Practical 24
+// Database: BSIOTR
+
+// WINDOWS 10 PRO COMMANDS
+// ---------------------------
+mongod
+// (Open new CMD window)
+mongosh
+
+//  UBUNTU COMMANDS
+// ---------------------------
+sudo systemctl start mongodb
+sudo systemctl status mongodb
+mongo
+
+// find() → to view data
+// insertMany() / insertOne() → to insert data
+// updateOne() / updateMany() → to modify data
+// $set → to add or modify a field
+// $all → to match array containing all specified elements
+// $exists → to check if a field exists
+// sort() + limit() → to control output order and count
+// pretty() → for clean output display
+
+// $set → Used to insert or update specific fields in a document
+// Example: { $set: { achievements: ["Game Master", "Speed Demon"] } }
+
+// $all → Matches array fields that contain *all* specified elements
+// Example: { achievements: { $all: ["Game Master", "Speed Demon"] } }
+
+// $exists → Checks if a field is present in a document
+// Example: { achievements: { $exists: true } }
+
+// sort() → Used to arrange documents in ascending (1) or descending (-1) order
+// Example: sort({rating: -1})
+
+// limit() → Restricts the number of documents displayed
+// Example: limit(3)
 
 // pretty() → Displays results in a well-formatted structure for readability
 
