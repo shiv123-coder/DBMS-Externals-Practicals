@@ -1,56 +1,50 @@
--- ============================================================
--- Q.18(b)
--- Write BEFORE triggers for INSERT and UPDATE on Emp table.
--- Trigger action:
--- 1) Reject salary less than Rs. 50,000.
--- 2) Log the attempted insert/update into Tracking table.
--- ============================================================
-
--- Step 1: Use database
-CREATE DATABASE DBO18B;
+-- Step 1: Create database
+CREATE DATABASE IF NOT EXISTS DBO18B;
 USE DBO18B;
 
--- Step 2: Create main table
-CREATE TABLE Emp (
-    e_no INT,
+-- Step 2: Create Emp table
+CREATE TABLE IF NOT EXISTS Emp (
+    e_no INT PRIMARY KEY,
     e_name VARCHAR(100),
     salary DECIMAL(10,2)
 );
 
--- Step 3: Create tracking table for invalid salary attempts
-CREATE TABLE Tracking (
+-- Step 3: Create Tracking table
+CREATE TABLE IF NOT EXISTS Tracking (
     e_no INT,
-    salary DECIMAL(10,2)
+    salary DECIMAL(10,2),
+    action_type VARCHAR(10),  -- 'INSERT' or 'UPDATE'
+    action_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Step 4: Create BEFORE INSERT trigger
+-- Step 4: BEFORE INSERT trigger
 DELIMITER //
 CREATE TRIGGER trg_salary_check_insert
 BEFORE INSERT ON Emp
 FOR EACH ROW
 BEGIN
-    -- Check salary before inserting
     IF NEW.salary < 50000 THEN
-        -- Log attempt
-        INSERT INTO Tracking(e_no, salary) VALUES (NEW.e_no, NEW.salary);
-        -- Stop the operation with a custom error message
+        -- Log attempted insert
+        INSERT INTO Tracking(e_no, salary, action_type) 
+        VALUES (NEW.e_no, NEW.salary, 'INSERT');
+        -- Reject insert with error
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Error: Salary cannot be less than 50,000. Attempt logged.';
     END IF;
 END //
 DELIMITER ;
 
--- Step 5: Create BEFORE UPDATE trigger
+-- Step 5: BEFORE UPDATE trigger
 DELIMITER //
 CREATE TRIGGER trg_salary_check_update
 BEFORE UPDATE ON Emp
 FOR EACH ROW
 BEGIN
-    -- Check salary before updating
     IF NEW.salary < 50000 THEN
-        -- Log attempt
-        INSERT INTO Tracking(e_no, salary) VALUES (NEW.e_no, NEW.salary);
-        -- Stop the update operation
+        -- Log attempted update
+        INSERT INTO Tracking(e_no, salary, action_type) 
+        VALUES (NEW.e_no, NEW.salary, 'UPDATE');
+        -- Reject update with error
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Error: Salary cannot be less than 50,000. Attempt logged.';
     END IF;
@@ -58,11 +52,6 @@ END //
 DELIMITER ;
 
 -- Step 6: Test the triggers
--- INSERT INTO Emp VALUES (1, 'John', 40000);  -- Will fail and log to Tracking
--- UPDATE Emp SET salary = 30000 WHERE e_no = 1; -- Will fail if record exists
+-- INSERT INTO Emp VALUES (1, 'John', 40000);  -- Fails & logs to Tracking
+-- UPDATE Emp SET salary = 30000 WHERE e_no = 1; -- Fails & logs to Tracking
 -- SELECT * FROM Tracking;
-
--- Short Explanation:
--- NEW is used to access data being inserted or updated.
--- SIGNAL creates a user-defined error message and stops execution.
--- Tracking table keeps record of all invalid salary attempts.

@@ -104,6 +104,22 @@ db.gender_count.find().pretty();
 // Each user may have multiple hobbies (array)
 // emit() emits one record per hobby
 // Array.sum(values) totals users per hobby
+// Map function → emits each hobby with a count of 1
+var mapHobby = function() {
+  if (this.hobbies)
+    this.hobbies.forEach(h => emit(h, 1));
+};
+
+// Reduce function → sums up all counts for each hobby
+var reduceHobby = function(key, values) {
+  return Array.sum(values);
+};
+
+// Run MapReduce
+db.users.mapReduce(mapHobby, reduceHobby, { out: "hobby_count" });
+
+// View results
+db.hobby_count.find();
 
 
 // see PDF of Ans key for if you didnt receive it but this one as faster and simpler 
